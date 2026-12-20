@@ -1,487 +1,759 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-env="ops">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Shahrukh | Full-Stack Developer & Cybersecurity</title>
+  <title>Muhammad Shahrukh | Full-Stack Developer & Cybersecurity Architect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #070709;
-      --bg-soft: #0e0e13;
-      --card: #121218;
-      --card-hover: #171720;
-      --border: rgba(212, 175, 110, 0.16);
-      --border-strong: rgba(212, 175, 110, 0.42);
-      --text: #f3f1ec;
-      --muted: #9a98a3;
-      --gold: #dfc08d;
-      --gold-dim: #a88d5d;
-      --pill: #1b1b23;
+    :root, [data-env="ops"] {
+      --bg: #06070a;
+      --surface: rgba(14, 16, 24, 0.78);
+      --card: rgba(17, 20, 30, 0.84);
+      --card-hover: rgba(24, 29, 43, 0.96);
+      --border: rgba(223, 192, 141, 0.22);
+      --border-strong: rgba(223, 192, 141, 0.55);
+      --text: #f4f2ec;
+      --muted: #a1a6b5;
+      --accent: #dfc08d;
+      --accent-2: #38bdf8;
+      --pulse: rgba(223, 192, 141, 0.55);
+      --pill: rgba(255, 255, 255, 0.06);
+      --term-bg: #05070c;
+      --term-fg: #e7dec8;
+    }
+
+    [data-env="sec"] {
+      --bg: #040908;
+      --surface: rgba(8, 20, 18, 0.82);
+      --card: rgba(10, 25, 22, 0.88);
+      --card-hover: rgba(14, 36, 31, 0.96);
+      --border: rgba(52, 211, 153, 0.25);
+      --border-strong: rgba(52, 211, 153, 0.65);
+      --text: #e6fff7;
+      --muted: #8cb8aa;
+      --accent: #34d399;
+      --accent-2: #22d3ee;
+      --pulse: rgba(52, 211, 153, 0.6);
+      --pill: rgba(52, 211, 153, 0.09);
+      --term-bg: #030a09;
+      --term-fg: #86efac;
+    }
+
+    [data-env="incursion"] {
+      --bg: #0b0406;
+      --surface: rgba(24, 9, 13, 0.84);
+      --card: rgba(30, 11, 16, 0.88);
+      --card-hover: rgba(44, 15, 22, 0.96);
+      --border: rgba(244, 63, 94, 0.28);
+      --border-strong: rgba(251, 113, 133, 0.7);
+      --text: #fff1f2;
+      --muted: #cfa0a8;
+      --accent: #fb7185;
+      --accent-2: #f59e0b;
+      --pulse: rgba(244, 63, 94, 0.65);
+      --pill: rgba(244, 63, 94, 0.11);
+      --term-bg: #090305;
+      --term-fg: #fda4af;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 82% 8%, rgba(223, 192, 141, 0.09), transparent 34%),
-        radial-gradient(circle at 12% 45%, rgba(56, 189, 248, 0.06), transparent 30%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.4rem; }
+    @media (pointer: fine) {
+      body, a, button, input, .card, .drag-zone { cursor: none; }
+    }
+
+    /* Live 3D Wallpaper Canvas */
+    #wallpaper3d {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Incursion Click Shockwave Layer */
+    #fx-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .shockwave {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 24px var(--pulse), inset 0 0 12px var(--pulse);
+      transform: translate(-50%, -50%) scale(0.2);
+      animation: incurseWave 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .shockwave-tag {
+      position: absolute;
+      transform: translate(-50%, -140%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      background: rgba(5, 7, 12, 0.85);
+      border: 1px solid var(--border-strong);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      animation: incurseTag 0.75s ease-out forwards;
+    }
+    @keyframes incurseWave {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(6.5); }
+    }
+    @keyframes incurseTag {
+      0% { opacity: 1; transform: translate(-50%, -120%); }
+      100% { opacity: 0; transform: translate(-50%, -260%); }
+    }
+
+    /* Dynamic Cursor */
+    #cursor-dot, #cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 100;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+    @media (pointer: fine) {
+      #cursor-dot, #cursor-ring { display: block; }
+    }
+    #cursor-dot {
+      width: 7px; height: 7px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    #cursor-ring {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border-strong);
+      transition: width 0.2s, height 0.2s, border-color 0.2s, background 0.2s;
+    }
+    body.cursor-active #cursor-ring {
+      width: 52px; height: 52px;
+      border-color: var(--accent-2);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Layout Shell */
+    .app-shell { position: relative; z-index: 1; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
     .serif { font-family: 'Cinzel', Georgia, serif; }
 
-    /* Sticky Navbar */
+    /* Sticky Header */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 7, 9, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(6, 7, 10, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
     .nav {
-      height: 68px; display: flex; justify-content: space-between; align-items: center;
+      min-height: 68px;
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      align-items: center; justify-content: space-between;
+      padding: 0.5rem 0;
     }
     .brand {
-      font-family: 'Cinzel', serif; font-size: 1rem; letter-spacing: 0.14em;
-      color: var(--gold); font-weight: 700;
+      display: flex; align-items: center; gap: 0.65rem;
+      font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.14em; color: var(--accent);
     }
     .nav-links {
-      display: flex; gap: 1.35rem; font-size: 0.78rem;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 0.9rem;
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
     }
-    .nav-links a:hover { color: var(--gold); transition: 0.2s; }
-
-    /* Hero */
-    .hero { padding: 5.2rem 0 4rem; }
-    .eyebrow {
-      font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1rem; display: inline-block;
+    .nav-links a:hover { color: var(--accent); }
+    .env-switch { display: flex; gap: 0.35rem; }
+    .env-btn {
+      background: var(--pill);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.62rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      transition: 0.2s;
     }
-    .hero h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.5rem, 6.8vw, 5.1rem);
-      line-height: 1.03; letter-spacing: 0.04em;
-      background: linear-gradient(180deg, #ffffff 10%, #dfc08d 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      margin-bottom: 1rem;
+    .env-btn.active, .env-btn:hover {
+      color: #06070a;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
     }
-    .hero-role {
-      font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase;
-      color: #d6d3cb; margin-bottom: 1.25rem;
-    }
-    .hero-sub {
-      max-width: 720px; color: var(--muted); font-size: 1rem; margin-bottom: 2rem;
-    }
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 190px));
-      gap: 1.25rem; margin: 2.2rem 0;
-      padding: 1.25rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    }
-    .stat-num { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold); line-height: 1.1; }
-    .stat-label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 0.2rem; }
-
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
-    .btn {
-      padding: 0.78rem 1.45rem; border-radius: 6px;
-      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-      transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.45rem;
-    }
-    .btn-gold { background: var(--gold); color: #0b0b0e; border: 1px solid var(--gold); }
-    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
     /* Sections */
-    section { padding: 4.2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
-    .sec-head { margin-bottom: 2rem; }
-    .sec-kicker {
-      font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--gold-dim); margin-bottom: 0.4rem;
+    section { padding: 3.6rem 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .hero { padding: 4.5rem 0 3rem; border-top: none; }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.65rem; display: block;
     }
-    .sec-title {
-      font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-      color: var(--text); letter-spacing: 0.05em;
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6.5vw, 4.9rem);
+      line-height: 1.03; letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #ffffff 15%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 0.9rem;
     }
-    .sec-desc { color: var(--muted); max-width: 720px; margin-top: 0.6rem; font-size: 0.96rem; }
+    .hero-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem; color: var(--accent-2); letter-spacing: 0.1em; margin-bottom: 1.1rem;
+    }
+    .hero-desc { max-width: 780px; color: var(--muted); font-size: 1rem; margin-bottom: 1.8rem; }
 
-    /* Grids & Cards */
-    .grid-2 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-    .grid-3 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem; margin-bottom: 1.8rem;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem;
+    }
+    .stat-val { font-family: 'Cinzel', serif; font-size: 1.8rem; color: var(--accent); line-height: 1.1; }
+    .stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 0.25rem; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      padding: 0.72rem 1.25rem; border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid var(--border-strong); transition: 0.2s; display: inline-flex; align-items: center; gap: 0.45rem;
+    }
+    .btn-primary { background: var(--accent); color: #06070a; border-color: var(--accent); }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px var(--pulse); }
+
+    .sec-title { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 0.5rem; }
+    .sec-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.6rem; max-width: 760px; }
+
+    /* Cards & Org Logos */
+    .grid-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+    .grid-3 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
     .card {
-      background: linear-gradient(180deg, rgba(22, 22, 30, 0.92), rgba(14, 14, 19, 0.96));
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.5rem;
+      padding: 1.3rem;
+      backdrop-filter: blur(8px);
       transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
     .card:hover { transform: translateY(-3px); border-color: var(--border-strong); background: var(--card-hover); }
-    .card-num { font-size: 0.74rem; letter-spacing: 0.16em; color: var(--gold-dim); margin-bottom: 0.35rem; font-weight: 600; text-transform: uppercase; }
-    .card h3 { font-family: 'Cinzel', serif; font-size: 1.12rem; color: var(--gold); margin-bottom: 0.45rem; letter-spacing: 0.04em; }
-    .card .meta { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.8rem; }
-    .card p, .card li { color: #cbc9c2; font-size: 0.91rem; }
-    .card ul { padding-left: 1.1rem; display: grid; gap: 0.35rem; margin-top: 0.4rem; }
-
-    /* Pills */
-    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+    .card-top { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem; }
+    .org-logo {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: rgba(5, 7, 12, 0.75);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.78rem;
+    }
+    .card h3 { font-family: 'Cinzel', serif; font-size: 1.06rem; color: var(--accent); }
+    .meta { font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--muted); margin-bottom: 0.55rem; }
+    .card p, .card li { color: var(--text); opacity: 0.9; font-size: 0.9rem; }
+    .card ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; margin-top: 0.35rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
     .pill {
-      background: var(--pill); border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e6e4de; font-size: 0.8rem; padding: 0.36rem 0.82rem; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      background: var(--pill); border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem; border-radius: 999px; color: var(--text);
     }
 
-    /* Project Links */
-    .proj-links {
-      display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.1rem;
-      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    /* Slow Drag & Drop Telemetry Lab */
+    .drag-board {
+      display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: start;
     }
-    .proj-links a { color: var(--gold); border-bottom: 1px solid rgba(223, 192, 141, 0.35); padding-bottom: 2px; }
-    .proj-links a:hover { color: #fff; border-color: #fff; }
+    .drag-source, .drag-zone {
+      background: var(--surface); border: 1px dashed var(--border-strong);
+      border-radius: 14px; padding: 1.1rem; min-height: 190px;
+    }
+    .drag-zone.over { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.08); }
+    .chip-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 0.6rem;
+      font-size: 0.86rem; user-select: none; transition: transform 0.35s ease, opacity 0.25s;
+    }
+    .chip-card.dragging { opacity: 0.55; transform: scale(0.97); }
+    .inspector-out {
+      margin-top: 0.7rem; padding: 0.85rem; border-radius: 10px;
+      background: var(--term-bg); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--term-fg);
+      white-space: pre-wrap;
+    }
 
-    /* Timeline */
-    .timeline { display: grid; gap: 1.1rem; }
-    .tl-item {
-      display: grid; grid-template-columns: 185px 1fr; gap: 1.25rem;
-      padding: 1.4rem; border: 1px solid var(--border); border-radius: 14px;
-      background: var(--card);
+    /* Cert Filter */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .filter-input {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.5rem 0.8rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      min-width: 240px;
     }
-    .tl-date { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
-    .tl-role { color: var(--gold); font-size: 1.08rem; font-family: 'Cinzel', serif; }
-    .tl-org { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin: 0.2rem 0 0.55rem; }
-    .tl-body { color: #cbc9c2; font-size: 0.91rem; }
-    .tl-body ul { padding-left: 1.1rem; display: grid; gap: 0.35rem; margin-top: 0.35rem; }
 
-    /* Contact */
-    .contact-box {
-      text-align: center; padding: 3rem 1.5rem;
-      border: 1px solid var(--border-strong); border-radius: 16px;
-      background: radial-gradient(circle at top, rgba(223, 192, 141, 0.1), rgba(14, 14, 19, 0.95));
+    /* Interactive CLI Terminal */
+    .terminal {
+      background: var(--term-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
-    .contact-box h2 { font-family: 'Cinzel', serif; font-size: clamp(1.7rem, 4vw, 2.6rem); color: var(--gold); margin-bottom: 0.75rem; }
-    .contact-box p { color: var(--muted); max-width: 580px; margin: 0 auto 1.75rem; }
+    .term-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.65rem 1rem; background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent);
+    }
+    .term-body {
+      padding: 1rem; max-height: 360px; overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--term-fg);
+      white-space: pre-wrap;
+    }
+    .term-form {
+      display: flex; gap: 0.5rem; padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border); background: rgba(0, 0, 0, 0.35);
+    }
+    .term-input {
+      flex: 1; background: transparent; border: none; color: var(--text);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; outline: none;
+    }
 
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 2rem 0; color: var(--muted); font-size: 0.82rem;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-    }
-
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-      .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      border-top: 1px solid var(--border); padding: 2rem 0;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">M. SHAHRUKH</a>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Case Studies</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <canvas id="wallpaper3d"></canvas>
+  <div id="fx-layer"></div>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
 
-  <main class="container">
-    <!-- HERO -->
-    <section class="hero" style="border-top:none;">
-      <span class="eyebrow">Karachi, Pakistan • Portfolio</span>
-      <h1>MUHAMMAD<br />SHAHRUKH</h1>
-      <div class="hero-role">Full-Stack JavaScript Developer • Application Support • Cybersecurity</div>
-      <p class="hero-sub">
-        I build reliable full-stack web applications, resilient REST APIs, and security-first operational workflows —
-        combining mission-critical application support at Sapphire Consulting Services (State Bank of Pakistan / InvestPak)
-        with hands-on React, Node.js, MariaDB, Docker, Cloud, and VAPT training.
-      </p>
-
-      <div class="hero-stats">
-        <div>
-          <div class="stat-num">4+</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-        <div>
-          <div class="stat-num">20+</div>
-          <div class="stat-label">Certifications</div>
-        </div>
-        <div>
-          <div class="stat-num">0</div>
-          <div class="stat-label">Security Breaches</div>
+  <div class="app-shell">
+    <header>
+      <div class="container nav">
+        <a class="brand" href="#">
+          <span class="org-logo" style="width:32px;height:32px;font-size:0.7rem;">MS</span>
+          <span>SHAHRUKH.SEC</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#experience">Experience</a>
+          <a href="#internships">Internships</a>
+          <a href="#projects">Deployments</a>
+          <a href="#certs">Certifications</a>
+          <a href="#telemetry-lab">Drag Lab</a>
+          <a href="#cli">CLI</a>
+        </nav>
+        <div class="env-switch" aria-label="Environment Mode">
+          <button class="env-btn active" data-set-env="ops">OPS</button>
+          <button class="env-btn" data-set-env="sec">SEC</button>
+          <button class="env-btn" data-set-env="incursion">INCURSION</button>
         </div>
       </div>
+    </header>
 
-      <div class="cta-row">
-        <a class="btn btn-gold" href="#projects">Explore Workspace</a>
-        <a class="btn btn-ghost" href="#contact">Initiate Contact</a>
-        <a class="btn btn-ghost" href="https://github.com/shahrukhsanjrani125-afk" target="_blank" rel="noreferrer">GitHub Profile</a>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="sec-head">
-        <div class="sec-kicker">01 • Profile</div>
-        <h2 class="sec-title">High-Integrity Systems, Robust Engineering.</h2>
-        <p class="sec-desc">
-          Application Support Representative at Sapphire Consulting Services (deployed on-site at the State Bank of Pakistan Tower),
-          focused on uptime, L2 root-cause analysis, SQL/ITSM operations, and secure web engineering.
-          Bachelor of Commerce (B.Com) graduate from the University of Sindh, Jamshoro (2019–2023), backed by
-          IBM Full-Stack JavaScript, Huawei HCIA-Security V4.0, Cisco CCNA, PITP Cloud Computing (NED), and PITP Cyber Security (MUET).
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero">
+        <span class="kicker">ENV :: <span id="env-label">OPS-GOLD</span> • KARACHI, PAKISTAN • SINGLE-PAGE ARCHITECTURE</span>
+        <h1>MUHAMMAD<br />SHAHRUKH</h1>
+        <div class="hero-role">Application Support Representative (SBP / InvestPak) • Full-Stack JS • VAPT &amp; Cloud Security</div>
+        <p class="hero-desc">
+          Building resilient full-stack applications, hardened REST APIs, and zero-breach operational workflows.
+          Verified background across Sapphire Consulting Services, Sindh Health Department, IBM Full-Stack JS,
+          Huawei HCIA-Security V4.0, Cisco CCNA, PITP (MUET &amp; NED), and multiple cybersecurity internships.
         </p>
-      </div>
-    </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="sec-head">
-        <div class="sec-kicker">02 • Career</div>
-        <h2 class="sec-title">Professional Trajectory</h2>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-date">Nov 2025 – Present</div>
-          <div>
-            <div class="tl-role">Application Support Representative</div>
-            <div class="tl-org">Sapphire Consulting Services • Full-Time • Karachi (On-site at SBP)</div>
-            <div class="tl-body">
-              <ul>
-                <li>Maintained high availability and uptime for mission-critical InvestPak workflows via proactive monitoring and rapid incident response.</li>
-                <li>Resolved complex L2 tickets with Root Cause Analysis (RCA) alongside development teams for permanent fixes.</li>
-                <li>Authored knowledge base articles and support runbooks using SQL and ITSM platforms (ServiceNow / Jira).</li>
-              </ul>
-            </div>
-          </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-val">4+ Yrs</div><div class="stat-lbl">IT &amp; Data Ops</div></div>
+          <div class="stat"><div class="stat-val">5+</div><div class="stat-lbl">Cyber Internships</div></div>
+          <div class="stat"><div class="stat-val">20+</div><div class="stat-lbl">Certifications</div></div>
+          <div class="stat"><div class="stat-val">0</div><div class="stat-lbl">Breach Incidents</div></div>
         </div>
 
-        <div class="tl-item">
-          <div class="tl-date">Nov 2021 – Aug 2025</div>
-          <div>
-            <div class="tl-role">Data Entry Operator</div>
-            <div class="tl-org">Health Department, Government of Sindh • Tando Allahyar</div>
-            <div class="tl-body">
-              <ul>
-                <li>Enforced strict access controls and internal data protection policies, maintaining a zero-incident security record.</li>
-                <li>Performed database cleanup, deduplication, and integrity checks to sustain optimal system performance.</li>
-                <li>Increased daily data processing volume by 10% through shortcuts, macros, and standardized onboarding docs.</li>
-              </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#cli">Launch CLI Inspector</a>
+          <a class="btn btn-secondary" href="#projects">Live Deployments</a>
+          <a class="btn btn-secondary" href="https://github.com/shahrukhsanjrani125-afk" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE & EDUCATION -->
+      <section id="experience">
+        <span class="kicker">01 • Core Career &amp; Academic Foundation</span>
+        <h2 class="sec-title">Experience &amp; Education</h2>
+        <p class="sec-sub">Production support, database integrity, and academic credentials with organization badges.</p>
+        <div class="grid-2" id="experience-grid"></div>
+      </section>
+
+      <!-- INTERNSHIPS -->
+      <section id="internships">
+        <span class="kicker">02 • Security &amp; Ethical Hacking</span>
+        <h2 class="sec-title">Cybersecurity Internships</h2>
+        <p class="sec-sub">Hands-on VAPT, web application penetration testing, threat analysis, and award-recognized execution.</p>
+        <div class="grid-2" id="internships-grid"></div>
+      </section>
+
+      <!-- DEPLOYMENTS -->
+      <section id="projects">
+        <span class="kicker">03 • Production &amp; Cloud Builds</span>
+        <h2 class="sec-title">Active Deployments</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-top">
+              <div class="org-logo">SMS</div>
+              <div><h3>Student Management System</h3><div class="meta">Codamex Week 4 Capstone</div></div>
             </div>
+            <p>React (Vite) + Express REST API + MariaDB CRUD platform deployed on GitHub Pages.</p>
+            <div class="pills"><span class="pill">React</span><span class="pill">Node/Express</span><span class="pill">MariaDB</span></div>
+            <div class="cta-row" style="margin-top:0.8rem;">
+              <a class="btn btn-primary" href="https://shahrukhsanjrani125-afk.github.io/codamex-week4-fullstack-student-system/" target="_blank" rel="noreferrer">Live Site</a>
+              <a class="btn btn-secondary" href="https://github.com/shahrukhsanjrani125-afk/codamex-week4-fullstack-student-system" target="_blank" rel="noreferrer">Repo</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <div class="org-logo">API</div>
+              <div><h3>Student REST API</h3><div class="meta">Codamex Week 3</div></div>
+            </div>
+            <p>Modular Express API with /api/health, validation, CORS, and parameterized mysql2 queries.</p>
+            <div class="pills"><span class="pill">Express</span><span class="pill">mysql2</span><span class="pill">SQL</span></div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <div class="org-logo">IBM</div>
+              <div><h3>Tax Calculator Container</h3><div class="meta">IBM Cloud Code Engine</div></div>
+            </div>
+            <p>Containerized deployment on us-south using Docker, IBM Cloud Registry, and Tekton CI/CD.</p>
+            <div class="pills"><span class="pill">Docker</span><span class="pill">Tekton</span><span class="pill">Cloud</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section id="certs">
+        <span class="kicker">04 • Verified Credentials</span>
+        <h2 class="sec-title">All Licenses &amp; Certifications</h2>
+        <div class="filter-bar">
+          <input id="cert-search" class="filter-input" placeholder="Filter certifications (IBM, Cisco, Huawei, PITP, ID)..." />
+        </div>
+        <div class="grid-3" id="certs-grid"></div>
+      </section>
+
+      <!-- SLOW DRAG & DROP TELEMETRY LAB -->
+      <section id="telemetry-lab">
+        <span class="kicker">05 • Interactive Sandbox</span>
+        <h2 class="sec-title">Slow Drag &amp; Drop Dossier Inspector</h2>
+        <p class="sec-sub">Drag any dossier card slowly into the Incursion Drop Zone to decrypt its full record.</p>
+        <div class="drag-board">
+          <div class="drag-source" id="drag-pool">
+            <div class="meta">DRAG SOURCE</div>
+            <div class="chip-card" draggable="true" data-dossier="SBP / Sapphire: L2 RCA, SQL, ServiceNow/Jira, InvestPak uptime.">[ORG] Sapphire Consulting (SBP)</div>
+            <div class="chip-card" draggable="true" data-dossier="DevelopersHub: Best Award Recipient, Credential ID DHC-2003, 6-week VAPT.">[AWARD] DevelopersHub Best Award</div>
+            <div class="chip-card" draggable="true" data-dossier="IBM Full-Stack JS: 12-course certificate (QL439W6N705V), Docker/K8s/Node/React.">[CERT] IBM Full-Stack JS</div>
+            <div class="chip-card" draggable="true" data-dossier="Education: B.Com (University of Sindh, 2019-2023, Grade B) + D.I.T / C.I.T.">[EDU] University of Sindh B.Com</div>
+          </div>
+          <div class="drag-zone" id="drop-zone">
+            <div class="meta">DROP ZONE :: DECRYPT BUFFER</div>
+            <div class="inspector-out" id="dossier-output">Drop a card here to inspect full dossier telemetry...</div>
           </div>
         </div>
+      </section>
 
-        <div class="tl-item">
-          <div class="tl-date">Sep 2026 – Present</div>
-          <div>
-            <div class="tl-role">Cybersecurity &amp; VAPT Internships</div>
-            <div class="tl-org">IqraSec Academy • Codomax Digital Solutions • VulnTech • CyberSNova</div>
-            <div class="tl-body">
-              <p>
-                Hands-on virtual internships covering web application penetration testing, vulnerability assessment (VAPT),
-                security hardening, ethical hacking methodologies, and threat analysis across remote environments.
-              </p>
-            </div>
+      <!-- INTERACTIVE CLI -->
+      <section id="cli">
+        <span class="kicker">06 • Terminal Interface</span>
+        <h2 class="sec-title">Interactive CLI (Every Page Record)</h2>
+        <div class="terminal">
+          <div class="term-bar">
+            <span>shahrukh@incursion-shell:~</span>
+            <span>cmds: help | all | exp | internships | certs | edu | env sec | clear</span>
           </div>
+          <div class="term-body" id="term-output">Type "help" or "all" to dump every verified record from this portfolio.</div>
+          <form class="term-form" id="term-form">
+            <span class="mono" style="color:var(--accent);">$</span>
+            <input class="term-input" id="term-input" placeholder="Enter command..." autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Run</button>
+          </form>
         </div>
+      </section>
+    </main>
 
-        <div class="tl-item">
-          <div class="tl-date">Nov – Dec 2025</div>
-          <div>
-            <div class="tl-role">Cyber Security Intern (Best Award Recipient)</div>
-            <div class="tl-org">DevelopersHub Corporation • Credential ID: DHC-2003</div>
-            <div class="tl-body">
-              <p>
-                Completed the 6-week Cyber Security Virtual Internship Program and received the official <strong>Best Award</strong>
-                for technical execution, threat analysis, and vulnerability assessment.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <footer class="container">
+      <span>© 2026 Muhammad Shahrukh • Free Hosted on GitHub Pages</span>
+      <span id="fx-status">INCURSION_FX: ARMED</span>
+    </footer>
+  </div>
 
-    <!-- CASE STUDIES / ACTIVE DEPLOYMENTS -->
-    <section id="projects">
-      <div class="sec-head">
-        <div class="sec-kicker">03 • Case Studies</div>
-        <h2 class="sec-title">Selected Deployments</h2>
-      </div>
-      <div class="grid-3">
+  <script>
+    const DATA = {
+      experience: [
+        { code: "SBP", role: "Application Support Representative", org: "Sapphire Consulting Services (On-site SBP)", period: "Nov 2025 – Present", details: ["High availability & RCA for L2 incidents", "Runbooks, SQL, ServiceNow & Jira ITSM"] },
+        { code: "DOH", role: "Data Entry Operator", org: "Health Department, Govt. of Sindh", period: "Nov 2021 – Aug 2025", details: ["Zero-breach access controls & data integrity", "+10% processing volume via macros & SOPs"] },
+        { code: "UOS", role: "Bachelor of Commerce (B.Com)", org: "University of Sindh, Jamshoro", period: "Mar 2019 – Aug 2023", details: ["Grade: B • Business planning & analytics", "Paired with D.I.T (SP-585/15) & C.I.T (89.3%)"] },
+        { code: "DHC", role: "Cyber Security Intern (Best Award)", org: "DevelopersHub Corporation", period: "Nov – Dec 2025", details: ["Credential ID: DHC-2003", "6-week threat analysis & VAPT program"] }
+      ],
+      internships: [
+        { code: "IQ", role: "Web App Penetration Testing Intern", org: "IqraSec Academy (Remote)", period: "Oct 2026 – Present", details: ["Web security assessments & defensive hardening"] },
+        { code: "CD", role: "Cybersecurity & Ethical Hacking Intern", org: "Codomax Digital Solutions", period: "Oct 2026 – Present", details: ["Vulnerability assessment, hardening & threat analysis"] },
+        { code: "VT", role: "Cyber Security Intern", org: "VulnTech Internship (Remote)", period: "Sep 2026 – Present", details: ["Enterprise VAPT tooling & risk evaluation"] },
+        { code: "CS", role: "Cyber Security Intern", org: "CyberSNova (Remote)", period: "Oct – Nov 2026", details: ["Network security & weekly practical labs"] }
+      ],
+      certs: [
+        { title: "IBM Full-Stack JavaScript Developer", issuer: "IBM / Coursera", id: "QL439W6N705V" },
+        { title: "HCIA-Security V4.0 Course", issuer: "Huawei ICT Academy", id: "EBG20260829000977" },
+        { title: "Cyber Security Training (VAPT)", issuer: "VulnTech", id: "VT-2026-9611-9642" },
+        { title: "JavaScript Full Stack Capstone", issuer: "IBM", id: "RIZOKROHQDFW" },
+        { title: "Node.js & MongoDB Back-End Apps", issuer: "IBM", id: "7ZATORCN4JRL" },
+        { title: "Developing Back-End Apps (Node/Express)", issuer: "IBM", id: "S6NWMEF6NQLG" },
+        { title: "Developing Front-End Apps (React)", issuer: "IBM", id: "VOQ4A6GMW2AF" },
+        { title: "Containers w/ Docker, K8s & OpenShift", issuer: "IBM", id: "GVRK5G100660" },
+        { title: "Microservices & Serverless", issuer: "IBM", id: "O2GUIUNHMDCI" },
+        { title: "Cloud Native, DevOps, Agile & NoSQL", issuer: "IBM", id: "IR34Q4NSUKLS" },
+        { title: "Software Developer Career Guide", issuer: "IBM / Coursera", id: "ZJRSK034621W" },
+        { title: "Git & GitHub Essentials", issuer: "IBM", id: "GXGFOOXSLOZA" },
+        { title: "Cloud Computing (PITP)", issuer: "NED Academy / NEDUET", id: "Nov 2025" },
+        { title: "Ethical Hacking & Cyber Security (PITP)", issuer: "MUET", id: "Sep 2025" },
+        { title: "NAVTTC Computer Operator Level-2", issuer: "NAVTTC", id: "Jul 2024" },
+        { title: "CCNAv7 Enterprise & Routing Suite", issuer: "Cisco Networking Academy", id: "2020–2021" },
+        { title: "Diploma in IT (D.I.T)", issuer: "STEVTA Sindh", id: "SP-585/15" },
+        { title: "Certificate in IT (C.I.T)", issuer: "STEVTA Sindh", id: "0133500 • 89.3%" }
+      ]
+    };
+
+    // Render Experience & Internships
+    const renderCards = (targetId, list) => {
+      const el = document.getElementById(targetId);
+      el.innerHTML = list.map(item => `
         <article class="card">
-          <div class="card-num">CODAMEX • WEEK 4 CAPSTONE</div>
-          <h3>Student Management System</h3>
-          <div class="meta">React.js • Vite • Express.js • MariaDB</div>
-          <p>
-            End-to-end full-stack platform with CRUD operations, search filtering, CORS-enabled Express API,
-            and parameterized mysql2 queries deployed via GitHub Pages.
-          </p>
-          <div class="proj-links">
-            <a href="https://shahrukhsanjrani125-afk.github.io/codamex-week4-fullstack-student-system/" target="_blank" rel="noreferrer">Live Demo →</a>
-            <a href="https://github.com/shahrukhsanjrani125-afk/codamex-week4-fullstack-student-system" target="_blank" rel="noreferrer">GitHub →</a>
+          <div class="card-top">
+            <div class="org-logo">${item.code}</div>
+            <div><h3>${item.role}</h3><div class="meta">${item.org} • ${item.period}</div></div>
           </div>
+          <ul>${item.details.map(d => `<li>${d}</li>`).join("")}</ul>
         </article>
+      `).join("");
+    };
+    renderCards("experience-grid", DATA.experience);
+    renderCards("internships-grid", DATA.internships);
 
+    // Render & Filter Certifications
+    const certsGrid = document.getElementById("certs-grid");
+    const certSearch = document.getElementById("cert-search");
+    const renderCerts = (q = "") => {
+      const term = q.trim().toLowerCase();
+      const filtered = DATA.certs.filter(c =>
+        `${c.title} ${c.issuer} ${c.id}`.toLowerCase().includes(term)
+      );
+      certsGrid.innerHTML = filtered.map(c => `
         <article class="card">
-          <div class="card-num">CODAMEX • WEEK 3</div>
-          <h3>Student Management REST API</h3>
-          <div class="meta">Node.js • Express.js • MySQL / MariaDB</div>
-          <p>
-            Modular backend API featuring /api/health monitoring, validated CRUD endpoints, structured HTTP error handling,
-            and SQL schema automation.
-          </p>
-          <div class="proj-links">
-            <a href="https://github.com/shahrukhsanjrani125-afk/codamex-week3-student-api" target="_blank" rel="noreferrer">GitHub →</a>
-          </div>
+          <div class="meta">${c.issuer}</div>
+          <h3>${c.title}</h3>
+          <div class="pills"><span class="pill">ID: ${c.id}</span></div>
         </article>
+      `).join("") || `<div class="card"><p>No matching credential.</p></div>`;
+    };
+    renderCerts();
+    certSearch.addEventListener("input", e => renderCerts(e.target.value));
 
-        <article class="card">
-          <div class="card-num">IBM CLOUD • DEVOPS</div>
-          <h3>Containerized Tax Calculator</h3>
-          <div class="meta">Docker • IBM Cloud Code Engine • Tekton</div>
-          <p>
-            Built and deployed a containerized web application to IBM Cloud Code Engine (us-south) using Docker,
-            Container Registry, and automated Tekton CI/CD pipelines.
-          </p>
-        </article>
-      </div>
-    </section>
+    // Environment Switcher
+    const envLabel = document.getElementById("env-label");
+    document.querySelectorAll("[data-set-env]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.setEnv;
+        document.documentElement.setAttribute("data-env", mode);
+        document.querySelectorAll("[data-set-env]").forEach(b => b.classList.toggle("active", b === btn));
+        envLabel.textContent = mode === "ops" ? "OPS-GOLD" : mode === "sec" ? "SEC-MATRIX" : "INCURSION-RED";
+      });
+    });
 
-    <!-- TECHNICAL SPECIALIZATIONS (01 / 02 / 03 / 04) -->
-    <section id="skills">
-      <div class="sec-head">
-        <div class="sec-kicker">04 • Stack</div>
-        <h2 class="sec-title">Technical Specializations</h2>
-        <p class="sec-desc">
-          Full-stack capability from web fundamentals through modern frameworks, DevOps/security tooling, and relational/NoSQL databases.
-        </p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-num">01</div>
-          <h3>Basics</h3>
-          <div class="pills">
-            <span class="pill">HTML5</span>
-            <span class="pill">CSS3</span>
-            <span class="pill">JavaScript (ES6+)</span>
-            <span class="pill">SQL</span>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-num">02</div>
-          <h3>Frameworks &amp; Cloud</h3>
-          <div class="pills">
-            <span class="pill">React.js</span>
-            <span class="pill">Vite</span>
-            <span class="pill">Node.js</span>
-            <span class="pill">Express.js</span>
-            <span class="pill">Bootstrap</span>
-            <span class="pill">Docker</span>
-            <span class="pill">Kubernetes</span>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-num">03</div>
-          <h3>Tools &amp; Security</h3>
-          <div class="pills">
-            <span class="pill">Git / GitHub CLI</span>
-            <span class="pill">ServiceNow / Jira</span>
-            <span class="pill">Linux (Kali / Ubuntu)</span>
-            <span class="pill">Wireshark</span>
-            <span class="pill">Nmap</span>
-            <span class="pill">Burp Suite</span>
-            <span class="pill">Postman</span>
-            <span class="pill">IBM Cloud / Tekton</span>
-            <span class="pill">Advanced MS Excel</span>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-num">04</div>
-          <h3>Database</h3>
-          <div class="pills">
-            <span class="pill">MySQL</span>
-            <span class="pill">MariaDB</span>
-            <span class="pill">MongoDB</span>
-            <span class="pill">mysql2</span>
-            <span class="pill">REST APIs</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    // Dynamic Cursor + Slow Drag Interpolation
+    const dot = document.getElementById("cursor-dot");
+    const ring = document.getElementById("cursor-ring");
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + "px"; dot.style.top = my + "px"; });
+    document.querySelectorAll("a, button, .chip-card").forEach(el => {
+      el.addEventListener("mouseenter", () => document.body.classList.add("cursor-active"));
+      el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-active"));
+    });
 
-    <!-- CERTIFICATIONS -->
-    <section id="certifications">
-      <div class="sec-head">
-        <div class="sec-kicker">05 • Credentials</div>
-        <h2 class="sec-title">Licenses &amp; Certifications</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-num">IBM • COURSERA (2026)</div>
-          <h3>Full-Stack JavaScript Developer</h3>
-          <div class="meta">ID: QL439W6N705V</div>
-          <p>12-course certificate covering React, Node.js, Express, MongoDB, Docker, Kubernetes, Microservices &amp; Capstone.</p>
-        </div>
-        <div class="card">
-          <div class="card-num">HUAWEI ICT ACADEMY (2026)</div>
-          <h3>HCIA-Security V4.0</h3>
-          <div class="meta">ID: EBG20260829000977</div>
-          <p>Completed study and coursework in network security, firewalls, and enterprise threat mitigation.</p>
-        </div>
-        <div class="card">
-          <div class="card-num">NED ACADEMY &amp; MUET (2025)</div>
-          <h3>Cloud &amp; Cyber Security (PITP)</h3>
-          <div class="meta">Cloud Computing • Ethical Hacking</div>
-          <p>2-month intensive government programmes in Cloud Computing (NED University) and VAPT/Ethical Hacking (MUET).</p>
-        </div>
-        <div class="card">
-          <div class="card-num">VULNTECH (2026)</div>
-          <h3>Cyber Security Training</h3>
-          <div class="meta">ID: VT-2026-9611-9642</div>
-          <p>Practical training in Vulnerability Assessment &amp; Penetration Testing (VAPT).</p>
-        </div>
-        <div class="card">
-          <div class="card-num">CISCO NETWORKING ACADEMY</div>
-          <h3>CCNAv7 Suite (3 Courses)</h3>
-          <div class="meta">2020 – 2021 • Verified Badges</div>
-          <p>Introduction to Networks, Switching/Routing/Wireless Essentials, and Enterprise Networking, Security &amp; Automation.</p>
-        </div>
-        <div class="card">
-          <div class="card-num">EDUCATION &amp; VOCATIONAL</div>
-          <h3>B.Com • NAVTTC • D.I.T / C.I.T</h3>
-          <div class="meta">University of Sindh (2019–2023)</div>
-          <p>B.Com (Grade B), NAVTTC Level-2 IT (2024), D.I.T (SP-585/15), C.I.T (Grade A, 89.3%), Advanced MS Excel (YouExcel).</p>
-        </div>
-      </div>
-    </section>
+    // Incursion Click Shockwave
+    const fxLayer = document.getElementById("fx-layer");
+    const fxStatus = document.getElementById("fx-status");
+    addEventListener("click", e => {
+      const wave = document.createElement("div");
+      wave.className = "shockwave";
+      wave.style.left = e.clientX + "px";
+      wave.style.top = e.clientY + "px";
 
-    <!-- CONTACT -->
-    <section id="contact" style="border-top:none;">
-      <div class="contact-box">
-        <h2>Let's Build Together</h2>
-        <p>
-          Open to Full-Stack JavaScript, Application Support, IT Operations, and Cybersecurity opportunities.
-        </p>
-        <div class="cta-row" style="justify-content:center;">
-          <a class="btn btn-gold" href="https://github.com/shahrukhsanjrani125-afk" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn (Update URL)</a>
-          <a class="btn btn-ghost" href="mailto:your-email@example.com">Email Me (Update Email)</a>
-        </div>
-      </div>
-    </section>
-  </main>
+      const tag = document.createElement("div");
+      tag.className = "shockwave-tag";
+      tag.style.left = e.clientX + "px";
+      tag.style.top = e.clientY + "px";
+      tag.textContent = `INCURSION // ${Math.round(e.clientX)},${Math.round(e.clientY)}`;
 
-  <footer class="container">
-    <span>© 2026 Muhammad Shahrukh • Hosted Free on GitHub Pages</span>
-    <a href="#" style="color:var(--gold); letter-spacing:0.12em; text-transform:uppercase;">Back to Top ↑</a>
-  </footer>
+      fxLayer.append(wave, tag);
+      fxStatus.textContent = `INCURSION_PING @ ${Math.round(e.clientX)}x${Math.round(e.clientY)}`;
+      setTimeout(() => { wave.remove(); tag.remove(); }, 760);
+    });
+
+    // Slow Drag & Drop Dossier Lab
+    const dropZone = document.getElementById("drop-zone");
+    const dossierOut = document.getElementById("dossier-output");
+    document.querySelectorAll(".chip-card").forEach(card => {
+      card.addEventListener("dragstart", e => {
+        card.classList.add("dragging");
+        e.dataTransfer.setData("text/plain", card.dataset.dossier);
+      });
+      card.addEventListener("dragend", () => card.classList.remove("dragging"));
+    });
+    dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("over"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("over"));
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropZone.classList.remove("over");
+      const info = e.dataTransfer.getData("text/plain");
+      dossierOut.textContent = "DECRYPTING...\n";
+      setTimeout(() => {
+        dossierOut.textContent = `[VERIFIED RECORD]\n${info}\nSTATUS: INTEGRITY_OK`;
+      }, 420);
+    });
+
+    // Interactive CLI Terminal
+    const termForm = document.getElementById("term-form");
+    const termInput = document.getElementById("term-input");
+    const termOut = document.getElementById("term-output");
+    const appendTerm = text => {
+      termOut.textContent += `\n${text}`;
+      termOut.scrollTop = termOut.scrollHeight;
+    };
+    const runCmd = raw => {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      appendTerm(`$ ${raw}`);
+      if (cmd === "clear") { termOut.textContent = ""; return; }
+      if (cmd === "help") {
+        appendTerm("Commands: all | exp | internships | certs | edu | projects | env ops | env sec | env incursion | clear");
+        return;
+      }
+      if (cmd.startsWith("env ")) {
+        const mode = cmd.split(" ")[1];
+        const btn = document.querySelector(`[data-set-env="${mode}"]`);
+        if (btn) { btn.click(); appendTerm(`Environment switched -> ${mode.toUpperCase()}`); }
+        else appendTerm("Unknown env. Use: ops, sec, incursion");
+        return;
+      }
+      if (cmd === "exp" || cmd === "edu" || cmd === "all") {
+        appendTerm(DATA.experience.map(x => `- [${x.period}] ${x.role} @ ${x.org}`).join("\n"));
+      }
+      if (cmd === "internships" || cmd === "all") {
+        appendTerm(DATA.internships.map(x => `- [${x.period}] ${x.role} @ ${x.org}`).join("\n"));
+      }
+      if (cmd === "certs" || cmd === "all") {
+        appendTerm(DATA.certs.map(x => `- ${x.title} (${x.issuer} | ${x.id})`).join("\n"));
+      }
+      if (cmd === "projects" || cmd === "all") {
+        appendTerm("- Student Management System: https://shahrukhsanjrani125-afk.github.io/codamex-week4-fullstack-student-system/");
+      }
+      if (!["all","exp","edu","internships","certs","projects"].includes(cmd)) {
+        appendTerm(`Command not found: ${raw}. Type "help".`);
+      }
+    };
+    termForm.addEventListener("submit", e => {
+      e.preventDefault();
+      runCmd(termInput.value);
+      termInput.value = "";
+    });
+
+    // Live 3D Wireframe Wallpaper
+    const canvas = document.getElementById("wallpaper3d");
+    const ctx = canvas.getContext("2d");
+    let w, h, t = 0;
+    const resize = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; };
+    resize();
+    addEventListener("resize", resize);
+
+    const nodes = Array.from({ length: 42 }, () => ({
+      x: (Math.random() - 0.5) * 2.2,
+      y: (Math.random() - 0.5) * 2.2,
+      z: Math.random() * 2 + 0.4
+    }));
+
+    function draw3D() {
+      t += 0.006;
+      rx += (mx - rx) * 0.06;
+      ry += (my - ry) * 0.06;
+      ring.style.left = rx + "px";
+      ring.style.top = ry + "px";
+
+      const styles = getComputedStyle(document.documentElement);
+      const accent = styles.getPropertyValue("--accent").trim();
+      const accent2 = styles.getPropertyValue("--accent-2").trim();
+
+      ctx.clearRect(0, 0, w, h);
+      const px = (rx / w - 0.5) * 0.9;
+      const py = (ry / h - 0.5) * 0.9;
+
+      const projected = nodes.map(n => {
+        const cosY = Math.cos(t * 0.35 + px), sinY = Math.sin(t * 0.35 + px);
+        const x1 = n.x * cosY - n.z * sinY;
+        const z1 = n.z * cosY + n.x * sinY + 2.4;
+        const fov = 520 / z1;
+        return {
+          sx: w * 0.5 + x1 * fov + px * 45,
+          sy: h * 0.5 + (n.y + py * 0.35) * fov,
+          r: Math.max(1.2, 3.2 - z1 * 0.6)
+        };
+      });
+
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = 0.16;
+      for (let i = 0; i < projected.length; i++) {
+        for (let j = i + 1; j < projected.length; j++) {
+          const dx = projected[i].sx - projected[j].sx;
+          const dy = projected[i].sy - projected[j].sy;
+          if (dx * dx + dy * dy < 155 * 155) {
+            ctx.beginPath();
+            ctx.moveTo(projected[i].sx, projected[i].sy);
+            ctx.lineTo(projected[j].sx, projected[j].sy);
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.globalAlpha = 0.72;
+      projected.forEach((p, idx) => {
+        ctx.fillStyle = idx % 4 === 0 ? accent2 : accent;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw3D);
+    }
+    draw3D();
+  </script>
 </body>
 </html>
