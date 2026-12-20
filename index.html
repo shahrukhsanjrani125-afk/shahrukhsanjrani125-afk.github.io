@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Shahrukh | Full-Stack Developer & Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --bg-soft: #0e0e13;
+      --card: #121218;
+      --card-hover: #171720;
+      --border: rgba(212, 175, 110, 0.16);
+      --border-strong: rgba(212, 175, 110, 0.42);
+      --text: #f3f1ec;
+      --muted: #9a98a3;
+      --gold: #dfc08d;
+      --gold-dim: #a88d5d;
+      --accent: #38bdf8;
+      --pill: #1b1b23;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 80% 8%, rgba(223, 192, 141, 0.08), transparent 32%),
+        radial-gradient(circle at 12% 45%, rgba(56, 189, 248, 0.06), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.4rem; }
+    .serif { font-family: 'Cinzel', Georgia, serif; }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 7, 9, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .nav {
+      height: 68px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand {
+      font-family: 'Cinzel', serif; font-size: 1rem; letter-spacing: 0.14em;
+      color: var(--gold); font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 1.5rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); transition: 0.2s; }
+
+    /* Hero */
+    .hero { padding: 5.5rem 0 4rem; }
+    .eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; display: inline-block;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.03; letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #ffffff 10%, #dfc08d 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 1rem;
+    }
+    .hero-role {
+      font-size: 0.92rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: #d6d3cb; margin-bottom: 1.25rem;
+    }
+    .hero-sub {
+      max-width: 680px; color: var(--muted); font-size: 1rem; margin-bottom: 2rem;
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 180px));
+      gap: 1.25rem; margin: 2.2rem 0;
+      padding: 1.25rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .stat-num { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold); line-height: 1.1; }
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 0.2rem; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .btn {
+      padding: 0.78rem 1.45rem; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.45rem;
+    }
+    .btn-gold {
+      background: var(--gold); color: #0b0b0e; border: 1px solid var(--gold);
+    }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border-strong);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Sections */
+    section { padding: 4.2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .sec-head { margin-bottom: 2rem; }
+    .sec-kicker {
+      font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dim);
+      margin-bottom: 0.4rem;
+    }
+    .sec-title {
+      font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      color: var(--text); letter-spacing: 0.05em;
+    }
+    .sec-desc { color: var(--muted); max-width: 680px; margin-top: 0.6rem; font-size: 0.96rem; }
+
+    /* Cards */
+    .grid-2 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card {
+      background: linear-gradient(180deg, rgba(22, 22, 30, 0.9), rgba(14, 14, 19, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+    .card-num {
+      font-size: 0.76rem; letter-spacing: 0.16em; color: var(--gold-dim);
+      margin-bottom: 0.35rem; font-weight: 600;
+    }
+    .card h3 {
+      font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--gold);
+      margin-bottom: 0.5rem; letter-spacing: 0.04em;
+    }
+    .card .meta {
+      font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+    .card p, .card li { color: #cbc9c2; font-size: 0.92rem; }
+    .card ul { padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+
+    /* Pills (01 Basics / 02 Frameworks / 03 Tools / 04 Database) */
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+    .pill {
+      background: var(--pill); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e6e4de; font-size: 0.8rem; padding: 0.36rem 0.82rem; border-radius: 999px;
+    }
+
+    /* Project Links */
+    .proj-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.1rem; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .proj-links a { color: var(--gold); border-bottom: 1px solid rgba(223, 192, 141, 0.35); padding-bottom: 2px; }
+    .proj-links a:hover { color: #fff; border-color: #fff; }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 1.1rem; }
+    .tl-item {
+      display: grid; grid-template-columns: 165px 1fr; gap: 1.25rem;
+      padding: 1.4rem; border: 1px solid var(--border); border-radius: 14px;
+      background: var(--card);
+    }
+    .tl-date { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+    /* Contact */
+    .contact-box {
+      text-align: center; padding: 3rem 1.5rem;
+      border: 1px solid var(--border-strong); border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(223, 192, 141, 0.1), rgba(14, 14, 19, 0.95));
+    }
+    .contact-box h2 { font-family: 'Cinzel', serif; font-size: clamp(1.7rem, 4vw, 2.6rem); color: var(--gold); margin-bottom: 0.75rem; }
+    .contact-box p { color: var(--muted); max-width: 560px; margin: 0 auto 1.75rem; }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2rem 0; color: var(--muted); font-size: 0.82rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+      .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">M. SHAHRUKH</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Case Studies</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <span class="eyebrow">Karachi, Pakistan • Portfolio</span>
+      <h1>MUHAMMAD<br />SHAHRUKH</h1>
+      <div class="hero-role">Full-Stack JavaScript Developer • Application Support • Cybersecurity</div>
+      <p class="hero-sub">
+        I build reliable full-stack web applications, REST APIs, and secure operational workflows — combining
+        production support at State Bank of Pakistan (InvestPak) with hands-on React, Node.js, MariaDB, Cloud, and Linux engineering.
+      </p>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Years IT / Data</div>
+        </div>
+        <div>
+          <div class="stat-num">4</div>
+          <div class="stat-label">Full-Stack Builds</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">CLI Verified</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#projects">Explore Workspace</a>
+        <a class="btn btn-ghost" href="#contact">Initiate Contact</a>
+        <a class="btn btn-ghost" href="https://github.com/shahrukhsanjrani125-afk" target="_blank" rel="noreferrer">GitHub Profile</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sec-head">
+        <div class="sec-kicker">01 • Profile</div>
+        <h2 class="sec-title">High-Integrity Systems, Clean Execution.</h2>
+        <p class="sec-desc">
+          Currently serving as an Application Support Representative at Sapphire Consulting Services, deployed on-site at
+          the State Bank of Pakistan Tower supporting the InvestPak portal. Backed by a B.Com degree (University of Sindh, Jamshoro)
+          and specialized certifications in Ethical Hacking &amp; Cyber Security (MUET), Cloud Computing (NED Academy),
+          IBM Full-Stack JavaScript, and CCNA.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="sec-head">
+        <div class="sec-kicker">02 • Career</div>
+        <h2 class="sec-title">Professional Trajectory</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Nov 2025 – Present</div>
+          <div>
+            <h3 class="serif" style="color:var(--gold); font-size:1.1rem;">Application Support Representative</h3>
+            <div style="color:var(--muted); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.5rem;">
+              Sapphire Consulting Services (On-site at State Bank of Pakistan Tower)
+            </div>
+            <p style="color:#cbc9c2; font-size:0.93rem;">
+              Supporting mission-critical InvestPak operations, troubleshooting application issues, maintaining high uptime,
+              and guiding stakeholders through secure portal workflows.
+            </p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Nov 2021 – Jul 2025</div>
+          <div>
+            <h3 class="serif" style="color:var(--gold); font-size:1.1rem;">Data Entry Operator</h3>
+            <div style="color:var(--muted); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.5rem;">
+              District Health Office, Tando Allahyar
+            </div>
+            <p style="color:#cbc9c2; font-size:0.93rem;">
+              Managed structured digital records, reporting pipelines, and multi-department data verification with consistent accuracy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES / PROJECTS -->
+    <section id="projects">
+      <div class="sec-head">
+        <div class="sec-kicker">03 • Case Studies</div>
+        <h2 class="sec-title">Selected Deployments</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-num">CODAMEX • WEEK 4 CAPSTONE</div>
+          <h3>Student Management System</h3>
+          <div class="meta">React.js • Vite • Express.js • MariaDB</div>
+          <p>
+            End-to-end full-stack platform with CRUD operations, search filtering, CORS-enabled Express API,
+            and parameterized mysql2 queries deployed via GitHub Pages.
+          </p>
+          <div class="proj-links">
+            <a href="https://shahrukhsanjrani125-afk.github.io/codamex-week4-fullstack-student-system/" target="_blank" rel="noreferrer">Live Demo →</a>
+            <a href="https://github.com/shahrukhsanjrani125-afk/codamex-week4-fullstack-student-system" target="_blank" rel="noreferrer">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-num">CODAMEX • WEEK 3</div>
+          <h3>Student Management REST API</h3>
+          <div class="meta">Node.js • Express.js • MySQL / MariaDB</div>
+          <p>
+            Modular backend API featuring /api/health monitoring, validated CRUD endpoints, structured HTTP status handling,
+            and SQL schema automation.
+          </p>
+          <div class="proj-links">
+            <a href="https://github.com/shahrukhsanjrani125-afk/codamex-week3-student-api" target="_blank" rel="noreferrer">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-num">IBM CLOUD • DEVOPS</div>
+          <h3>Containerized Tax Calculator</h3>
+          <div class="meta">Docker • IBM Cloud Code Engine • Tekton</div>
+          <p>
+            Built and deployed a containerized web app to IBM Cloud Code Engine (us-south) using Docker,
+            Container Registry, and automated Tekton CI/CD pipelines.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SPECIALIZATIONS (01 / 02 / 03 / 04) -->
+    <section id="skills">
+      <div class="sec-head">
+        <div class="sec-kicker">04 • Stack</div>
+        <h2 class="sec-title">Technical Specializations</h2>
+        <p class="sec-desc">
+          Full-stack capability from web fundamentals through modern frameworks, DevOps/security tooling, and relational databases.
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3>Basics</h3>
+          <div class="pills">
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill">JavaScript (ES6+)</span>
+            <span class="pill">SQL</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3>Frameworks &amp; Runtime</h3>
+          <div class="pills">
+            <span class="pill">React.js</span>
+            <span class="pill">Vite</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">Express.js</span>
+            <span class="pill">Bootstrap</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3>Tools &amp; Security</h3>
+          <div class="pills">
+            <span class="pill">Git / GitHub CLI</span>
+            <span class="pill">Docker</span>
+            <span class="pill">IBM Cloud</span>
+            <span class="pill">Linux (Kali / Ubuntu)</span>
+            <span class="pill">Wireshark</span>
+            <span class="pill">Nmap</span>
+            <span class="pill">Postman</span>
+            <span class="pill">Google Sheets</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-num">04</div>
+          <h3>Database</h3>
+          <div class="pills">
+            <span class="pill">MySQL</span>
+            <span class="pill">MariaDB</span>
+            <span class="pill">mysql2</span>
+            <span class="pill">REST APIs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="border-top:none;">
+      <div class="contact-box">
+        <h2>Let's Build Together</h2>
+        <p>
+          Open to Full-Stack JavaScript, Application Support, IT Operations, and Cybersecurity opportunities.
+        </p>
+        <div class="cta-row" style="justify-content:center;">
+          <a class="btn btn-gold" href="https://github.com/shahrukhsanjrani125-afk" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn btn-ghost" href="mailto:your-email@example.com">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 Muhammad Shahrukh • All Rights Reserved</span>
+    <a href="#" style="color:var(--gold); letter-spacing:0.12em; text-transform:uppercase;">Back to Top ↑</a>
+  </footer>
+</body>
+</html>
