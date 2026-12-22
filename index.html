@@ -363,6 +363,7 @@
   </style>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' https://api.github.com;" />
   <meta name="referrer" content="no-referrer" />
+<style id="org-logo-map-css">.org-logo-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-right:8px;border-radius:6px;background:rgba(255,255,255,.95);padding:2px;vertical-align:middle;flex:0 0 24px;overflow:hidden}.org-logo-badge img{width:100%;height:100%;object-fit:contain;display:block}</style>
 </head>
 <body>
   <div id="c-dot"></div>
@@ -906,5 +907,6 @@
     }
     loop();
   </script>
+<script id="org-logo-map-js">(function(){const M=[{r:/sapphire/i,s:"assets/logos/sapphire_consulting.png",a:"Sapphire"},{r:/state bank|investpak|\bsbp\b/i,s:"assets/logos/sbp_pakistan.png",a:"SBP"},{r:/health department|sindh health/i,s:"assets/logos/sindh_health_dept.png",a:"Health Dept"},{r:/codomax|codamex/i,s:"assets/logos/codomax.png",a:"Codomax"},{r:/iqrasec/i,s:"assets/logos/iqrasec.png",a:"IqraSec"},{r:/developershub/i,s:"assets/logos/developershub.png",a:"DevelopersHub"},{r:/cybersnova/i,s:"assets/logos/cybersnova.png",a:"CyberSNova"},{r:/vulntech/i,s:"assets/logos/vulntech.png",a:"VulnTech"},{r:/huawei|hcia/i,s:"assets/logos/huawei_ict.png",a:"Huawei"},{r:/\bibm\b/i,s:"assets/logos/ibm.png",a:"IBM"},{r:/navttc/i,s:"assets/logos/navttc.png",a:"NAVTTC"},{r:/ned university|ned academy|neduet/i,s:"assets/logos/neduet_academy.png",a:"NED"},{r:/muet|pitp/i,s:"assets/logos/muet.png",a:"MUET"},{r:/university of sindh/i,s:"assets/logos/sindh_university.png",a:"UoS"}];function run(){document.querySelectorAll("h1,h2,h3,h4,p,li,span,div").forEach(el=>{if(el.dataset.logoApplied||el.children.length>2||el.closest("script,style,nav,footer,.filter-btn"))return;const t=(el.textContent||"").trim();if(!t||t.length>140)return;const h=M.find(x=>x.r.test(t));if(!h)return;const b=document.createElement("span");b.className="org-logo-badge";const i=document.createElement("img");i.src=h.s;i.alt=h.a;i.loading="lazy";i.onerror=()=>b.remove();b.appendChild(i);el.dataset.logoApplied="1";el.prepend(b)})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",run):run()})();</script>
 </body>
 </html>
