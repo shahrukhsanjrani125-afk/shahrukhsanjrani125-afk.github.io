@@ -961,21 +961,32 @@
 </script>
 
 
+
+
+
 <script id="secure-contact-js">
 (function () {
-  const form = document.querySelector('#contact form, form#contactForm');
-  if (!form || form.dataset.secureBound) return;
-  form.dataset.secureBound = '1';
+  const form = document.getElementById('contactForm') || document.querySelector('#contact form');
+  if (!form || form.dataset.airtightBound) return;
+  form.dataset.airtightBound = '1';
+  form.setAttribute('novalidate', 'novalidate');
 
-  const target = ['shahrukhsanjrani125', 'gmail.com'].join('@');
+  const mailbox = ['shahrukhsanjrani125', 'gmail.com'].join('@');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   let lastSent = 0;
 
-  let status = form.querySelector('#secureFormStatus');
+  let status = document.getElementById('formFeedback') || form.querySelector('#secureFormStatus');
   if (!status) {
     status = document.createElement('p');
-    status.id = 'secureFormStatus';
-    status.className = 'text-xs mt-3 text-cyan-300';
+    status.id = 'formFeedback';
     form.appendChild(status);
+  }
+
+  function showMsg(msg, ok) {
+    status.textContent = msg;
+    status.className = ok
+      ? 'text-center text-xs font-medium rounded-lg p-2.5 mt-3 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+      : 'text-center text-xs font-medium rounded-lg p-2.5 mt-3 bg-rose-500/15 text-rose-300 border border-rose-500/30';
   }
 
   form.addEventListener('submit', async (e) => {
@@ -984,43 +995,45 @@
     if (honey) return;
 
     const now = Date.now();
-    if (now - lastSent < 15000) {
-      status.textContent = 'Please wait a few seconds before sending another inquiry.';
+    if (now - lastSent < 20000) {
+      showMsg('Please wait 20 seconds before sending another inquiry.', false);
       return;
     }
 
     const fd = new FormData(form);
-    const name = String(fd.get('name') || fd.get('Full Name') || '').trim().slice(0, 120);
+    const name = String(fd.get('name') || fd.get('Full Name') || '').trim().replace(/[\r\n]+/g, ' ').slice(0, 120);
     const email = String(fd.get('email') || fd.get('Email Address') || '').trim().slice(0, 160);
-    const inquiry = String(fd.get('inquiry') || fd.get('Inquiry Type') || fd.get('subject') || 'General Inquiry').trim().slice(0, 160);
+    const inquiry = String(fd.get('inquiry_type') || fd.get('inquiry') || 'General Inquiry').trim().replace(/[\r\n]+/g, ' ').slice(0, 120);
     const message = String(fd.get('message') || fd.get('Message') || '').trim().slice(0, 3000);
 
-    if (!name || !email || !message) {
-      status.textContent = 'Please fill in Name, Email, and Message.';
-      return;
-    }
+    if (name.length < 2) return showMsg('Please enter your full name.', false);
+    if (!emailRe.test(email)) return showMsg('Please enter a valid email address.', false);
+    if (message.length < 8) return showMsg('Please enter a message (at least 8 characters).', false);
 
     const btn = form.querySelector('button[type="submit"]');
     if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
 
+    const subject = '[Portfolio - ' + inquiry + '] ' + name;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+
     try {
-      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(target), {
+      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(mailbox), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name, email, inquiry, _subject: '[Portfolio] ' + inquiry, message })
+        signal: ctrl.signal,
+        body: JSON.stringify({ name, email, inquiry_type: inquiry, _subject: subject, message })
       });
-      if (!res.ok) throw new Error('Network error');
+      if (!res.ok) throw new Error('Delivery failed');
       lastSent = now;
       form.reset();
-      status.textContent = 'Inquiry sent directly to inbox. Confirm first-time FormSubmit email if needed.';
+      showMsg('Query sent directly to Gmail inbox. Confirm first-time FormSubmit activation if needed.', true);
     } catch (_) {
-      const body = encodeURIComponent('From: ' + name + ' <' + email + '>
-Type: ' + inquiry + '
-
-' + message);
-      window.location.href = 'mailto:' + target + '?subject=' + encodeURIComponent('[Portfolio] ' + inquiry) + '&body=' + body;
-      status.textContent = 'Opened mail client fallback.';
+      const body = encodeURIComponent('From: ' + name + ' <' + email + '>\nType: ' + inquiry + '\n\n' + message);
+      window.location.href = 'mailto:' + mailbox + '?subject=' + encodeURIComponent(subject) + '&body=' + body;
+      showMsg('Fallback mail client opened for direct delivery.', true);
     } finally {
+      clearTimeout(timer);
       if (btn) { btn.disabled = false; btn.textContent = 'Send Message Directly'; }
     }
   });
