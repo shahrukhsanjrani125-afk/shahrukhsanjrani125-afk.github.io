@@ -905,6 +905,127 @@
     }
     loop();
   </script>
-<script id="org-logo-map-js">(function(){const M=[{r:/sapphire/i,s:"assets/logos/sapphire_consulting.png",a:"Sapphire"},{r:/state bank|investpak|\bsbp\b/i,s:"assets/logos/sbp_pakistan.png",a:"SBP"},{r:/health department|sindh health/i,s:"assets/logos/sindh_health_dept.png",a:"Health Dept"},{r:/codomax|codamex/i,s:"assets/logos/codomax.png",a:"Codomax"},{r:/iqrasec/i,s:"assets/logos/iqrasec.png",a:"IqraSec"},{r:/developershub/i,s:"assets/logos/developershub.png",a:"DevelopersHub"},{r:/cybersnova/i,s:"assets/logos/cybersnova.png",a:"CyberSNova"},{r:/vulntech/i,s:"assets/logos/vulntech.png",a:"VulnTech"},{r:/huawei|hcia/i,s:"assets/logos/huawei_ict.png",a:"Huawei"},{r:/\bibm\b/i,s:"assets/logos/ibm.png",a:"IBM"},{r:/navttc/i,s:"assets/logos/navttc.png",a:"NAVTTC"},{r:/ned university|ned academy|neduet/i,s:"assets/logos/neduet_academy.png",a:"NED"},{r:/muet|pitp/i,s:"assets/logos/muet.png",a:"MUET"},{r:/university of sindh/i,s:"assets/logos/sindh_university.png",a:"UoS"}];function run(){document.querySelectorAll("h1,h2,h3,h4,p,li,span,div").forEach(el=>{if(el.dataset.logoApplied||el.children.length>2||el.closest("script,style,nav,footer,.filter-btn"))return;const t=(el.textContent||"").trim();if(!t||t.length>140)return;const h=M.find(x=>x.r.test(t));if(!h)return;const b=document.createElement("span");b.className="org-logo-badge";const i=document.createElement("img");i.src=h.s;i.alt=h.a;i.loading="lazy";i.onerror=()=>b.remove();b.appendChild(i);el.dataset.logoApplied="1";el.prepend(b)})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",run):run()})();</script>
+
+
+<script id="org-logo-map-js">
+(function () {
+  const M = [
+    { r: /sapphire/i, s: 'assets/logos/sapphire_consulting.png', a: 'Sapphire' },
+    { r: /state bank|investpak|\bsbp\b/i, s: 'assets/logos/sbp_pakistan.png', a: 'SBP' },
+    { r: /health department|sindh health/i, s: 'assets/logos/sindh_health_dept.png', a: 'Health Dept' },
+    { r: /codomax|codamex/i, s: 'assets/logos/codomax.png', a: 'Codomax' },
+    { r: /iqrasec/i, s: 'assets/logos/iqrasec.png', a: 'IqraSec' },
+    { r: /developershub/i, s: 'assets/logos/developershub.png', a: 'DevelopersHub' },
+    { r: /cybersnova/i, s: 'assets/logos/cybersnova.png', a: 'CyberSNova' },
+    { r: /vulntech/i, s: 'assets/logos/vulntech.png', a: 'VulnTech' },
+    { r: /huawei|hcia/i, s: 'assets/logos/huawei_ict.png', a: 'Huawei' },
+    { r: /\bibm\b/i, s: 'assets/logos/ibm.png', a: 'IBM' },
+    { r: /navttc/i, s: 'assets/logos/navttc.png', a: 'NAVTTC' },
+    { r: /ned university|ned academy|neduet/i, s: 'assets/logos/neduet_academy.png', a: 'NED' },
+    { r: /muet|pitp/i, s: 'assets/logos/muet.png', a: 'MUET' },
+    { r: /university of sindh/i, s: 'assets/logos/sindh_university.png', a: 'UoS' }
+  ];
+
+  function run() {
+    document.querySelectorAll('img').forEach((img) => {
+      const alt = (img.alt || '').toLowerCase();
+      const hit = M.find((m) => m.r.test(alt));
+      if (hit && !(img.getAttribute('src') || '').startsWith('assets/logos/')) {
+        img.src = hit.s;
+      }
+    });
+
+    document.querySelectorAll('h1,h2,h3,h4,p,li,span').forEach((el) => {
+      if (el.dataset.logoApplied || el.closest('script,style,nav,footer,.filter-btn,form')) return;
+      const t = (el.textContent || '').trim();
+      if (!t || t.length > 120) return;
+      const hit = M.find((m) => m.r.test(t));
+      if (!hit || el.querySelector('img')) return;
+      const img = document.createElement('img');
+      img.src = hit.s;
+      img.alt = hit.a;
+      img.loading = 'lazy';
+      img.style.cssText = 'width:20px;height:20px;object-fit:contain;display:inline-block;vertical-align:middle;margin-right:6px;background:#fff;border-radius:4px;padding:2px';
+      img.onerror = () => img.remove();
+      el.dataset.logoApplied = '1';
+      el.prepend(img);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+
+
+<script id="secure-contact-js">
+(function () {
+  const form = document.querySelector('#contact form, form#contactForm');
+  if (!form || form.dataset.secureBound) return;
+  form.dataset.secureBound = '1';
+
+  const target = ['shahrukhsanjrani125', 'gmail.com'].join('@');
+  let lastSent = 0;
+
+  let status = form.querySelector('#secureFormStatus');
+  if (!status) {
+    status = document.createElement('p');
+    status.id = 'secureFormStatus';
+    status.className = 'text-xs mt-3 text-cyan-300';
+    form.appendChild(status);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const honey = (form.querySelector('input[name="_honey"]')?.value || '').trim();
+    if (honey) return;
+
+    const now = Date.now();
+    if (now - lastSent < 15000) {
+      status.textContent = 'Please wait a few seconds before sending another inquiry.';
+      return;
+    }
+
+    const fd = new FormData(form);
+    const name = String(fd.get('name') || fd.get('Full Name') || '').trim().slice(0, 120);
+    const email = String(fd.get('email') || fd.get('Email Address') || '').trim().slice(0, 160);
+    const inquiry = String(fd.get('inquiry') || fd.get('Inquiry Type') || fd.get('subject') || 'General Inquiry').trim().slice(0, 160);
+    const message = String(fd.get('message') || fd.get('Message') || '').trim().slice(0, 3000);
+
+    if (!name || !email || !message) {
+      status.textContent = 'Please fill in Name, Email, and Message.';
+      return;
+    }
+
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(target), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name, email, inquiry, _subject: '[Portfolio] ' + inquiry, message })
+      });
+      if (!res.ok) throw new Error('Network error');
+      lastSent = now;
+      form.reset();
+      status.textContent = 'Inquiry sent directly to inbox. Confirm first-time FormSubmit email if needed.';
+    } catch (_) {
+      const body = encodeURIComponent('From: ' + name + ' <' + email + '>
+Type: ' + inquiry + '
+
+' + message);
+      window.location.href = 'mailto:' + target + '?subject=' + encodeURIComponent('[Portfolio] ' + inquiry) + '&body=' + body;
+      status.textContent = 'Opened mail client fallback.';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Send Message Directly'; }
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
